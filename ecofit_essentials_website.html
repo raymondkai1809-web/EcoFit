@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoFit Essentials</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --green:#2d6a4f;--green-light:#52b788;--green-pale:#d8f3dc;
+    --earth:#6b4226;--cream:#faf7f2;--charcoal:#1c1c1c;--muted:#6b7280;
+    --white:#ffffff;--border:#e5e7eb;
+  }
+  body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--charcoal);font-size:15px;}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:100;background:var(--white);border-bottom:1.5px solid var(--green-pale);display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:60px;box-shadow:0 1px 6px rgba(0,0,0,0.06);}
+  .nav-logo{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--green);letter-spacing:-0.3px;cursor:pointer;}
+  .nav-logo span{color:var(--green-light);}
+  .nav-links{display:flex;gap:6px;}
+  .nav-links button{background:none;border:none;font-family:'DM Sans',sans-serif;font-size:13.5px;font-weight:500;color:var(--muted);cursor:pointer;padding:6px 12px;border-radius:6px;transition:all .2s;}
+  .nav-links button:hover,.nav-links button.active{background:var(--green-pale);color:var(--green);}
+
+  /* PAGES */
+  .page{display:none;animation:fadeIn .35s ease;}
+  .page.active{display:block;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+  /* HERO */
+  .hero{background:linear-gradient(135deg,#1b4332 0%,#2d6a4f 50%,#40916c 100%);color:var(--white);padding:72px 40px 64px;text-align:center;position:relative;overflow:hidden;}
+  .hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='1.5' fill='rgba(255,255,255,0.06)'/%3E%3C/svg%3E") repeat;pointer-events:none;}
+  .hero-badge{display:inline-block;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:rgba(255,255,255,0.9);font-size:12px;font-weight:500;letter-spacing:1px;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:20px;}
+  .hero h1{font-family:'Playfair Display',serif;font-size:48px;font-weight:700;line-height:1.15;margin-bottom:16px;}
+  .hero h1 em{font-style:italic;color:#95d5b2;}
+  .hero p{font-size:17px;color:rgba(255,255,255,0.82);max-width:520px;margin:0 auto 32px;line-height:1.7;}
+  .hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+  .btn-primary{background:var(--white);color:var(--green);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;border:none;padding:12px 28px;border-radius:8px;cursor:pointer;transition:all .2s;}
+  .btn-primary:hover{background:var(--green-pale);transform:translateY(-1px);}
+  .btn-outline{background:transparent;color:var(--white);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;border:1.5px solid rgba(255,255,255,0.5);padding:12px 28px;border-radius:8px;cursor:pointer;transition:all .2s;}
+  .btn-outline:hover{background:rgba(255,255,255,0.1);}
+
+  /* INFO STRIP */
+  .info-strip{background:var(--green);display:flex;justify-content:center;gap:48px;padding:16px 32px;flex-wrap:wrap;}
+  .info-item{color:rgba(255,255,255,0.9);font-size:13px;display:flex;align-items:center;gap:8px;}
+  .info-item strong{color:var(--white);}
+
+  /* SECTIONS */
+  .section{padding:56px 40px;max-width:960px;margin:0 auto;}
+  .section-label{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--green-light);margin-bottom:8px;}
+  .section h2{font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:var(--charcoal);margin-bottom:6px;}
+  .section .sub{color:var(--muted);font-size:15px;margin-bottom:36px;line-height:1.6;}
+  .divider{width:48px;height:3px;background:var(--green-light);border-radius:2px;margin:12px 0 32px;}
+
+  /* CARDS GRID */
+  .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;}
+  .card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:24px 20px;transition:all .2s;}
+  .card:hover{border-color:var(--green-light);transform:translateY(-3px);box-shadow:0 8px 24px rgba(45,106,79,0.1);}
+  .card-icon{width:48px;height:48px;background:var(--green-pale);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:14px;}
+  .card h3{font-size:15px;font-weight:600;color:var(--charcoal);margin-bottom:6px;}
+  .card p{font-size:13.5px;color:var(--muted);line-height:1.6;}
+
+  /* HISTORY SECTION */
+  .history-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;}
+  .history-text p{color:var(--muted);line-height:1.8;font-size:15px;margin-bottom:14px;}
+  .values-list{display:flex;flex-direction:column;gap:12px;}
+  .value-item{display:flex;gap:12px;align-items:flex-start;background:var(--white);border:1px solid var(--border);border-radius:10px;padding:14px 16px;}
+  .value-dot{width:8px;height:8px;background:var(--green-light);border-radius:50%;margin-top:6px;flex-shrink:0;}
+  .value-item p{font-size:13.5px;color:var(--muted);line-height:1.6;}
+  .value-item strong{display:block;font-size:13.5px;font-weight:600;color:var(--charcoal);margin-bottom:2px;}
+
+  /* SOCIAL ICONS */
+  .social-bar{display:flex;gap:10px;margin-top:28px;}
+  .social-icon{width:40px;height:40px;background:var(--white);border:1px solid var(--border);border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;transition:all .2s;text-decoration:none;}
+  .social-icon:hover{background:var(--green-pale);border-color:var(--green-light);}
+
+  /* PRODUCTS PAGE */
+  .product-card{background:var(--white);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:all .2s;}
+  .product-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(45,106,79,0.12);}
+  .product-img{height:140px;display:flex;align-items:center;justify-content:center;font-size:48px;}
+  .product-body{padding:18px 18px 20px;}
+  .product-body h3{font-size:15px;font-weight:600;color:var(--charcoal);margin-bottom:4px;}
+  .product-body p{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:12px;}
+  .product-footer{display:flex;align-items:center;justify-content:space-between;}
+  .price{font-size:18px;font-weight:700;color:var(--green);}
+  .tag{font-size:11px;font-weight:600;background:var(--green-pale);color:var(--green);padding:3px 10px;border-radius:20px;}
+  .add-btn{background:var(--green);color:var(--white);border:none;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;padding:8px 16px;border-radius:8px;cursor:pointer;transition:background .2s;}
+  .add-btn:hover{background:#1b4332;}
+
+  /* AGREEMENT BOX */
+  .agreement-box{background:var(--white);border:1px solid var(--border);border-left:4px solid var(--green);border-radius:10px;padding:24px 28px;margin-top:40px;}
+  .agreement-box h3{font-size:16px;font-weight:600;color:var(--charcoal);margin-bottom:10px;}
+  .agreement-box p{font-size:13.5px;color:var(--muted);line-height:1.8;}
+  .agreement-box ul{padding-left:20px;margin-top:8px;}
+  .agreement-box ul li{font-size:13.5px;color:var(--muted);margin-bottom:6px;line-height:1.6;}
+
+  /* CHARITY PAGE */
+  .charity-hero{background:linear-gradient(135deg,#1b4332,#2d6a4f);border-radius:16px;padding:48px 40px;color:var(--white);text-align:center;margin-bottom:40px;}
+  .charity-hero h2{font-family:'Playfair Display',serif;font-size:34px;margin-bottom:12px;}
+  .charity-hero p{font-size:16px;color:rgba(255,255,255,0.85);max-width:560px;margin:0 auto;}
+  .cause-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:36px;}
+  .cause-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:28px 24px;}
+  .cause-card .icon{font-size:36px;margin-bottom:14px;}
+  .cause-card h3{font-size:16px;font-weight:600;color:var(--charcoal);margin-bottom:8px;}
+  .cause-card p{font-size:13.5px;color:var(--muted);line-height:1.7;}
+  .pledge-bar{background:var(--green-pale);border-radius:12px;padding:28px 32px;text-align:center;}
+  .pledge-bar p{font-size:15px;color:var(--green);font-weight:500;}
+  .pledge-bar strong{font-size:28px;font-weight:700;color:var(--green);display:block;margin-bottom:6px;}
+
+  /* CONTACT PAGE */
+  .contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;align-items:start;}
+  .contact-info h3{font-size:18px;font-weight:600;color:var(--charcoal);margin-bottom:20px;}
+  .contact-detail{display:flex;gap:14px;align-items:flex-start;margin-bottom:20px;}
+  .contact-detail-icon{width:42px;height:42px;background:var(--green-pale);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+  .contact-detail h4{font-size:13.5px;font-weight:600;color:var(--charcoal);margin-bottom:2px;}
+  .contact-detail p{font-size:13px;color:var(--muted);line-height:1.5;}
+  .map-box{background:linear-gradient(135deg,#d8f3dc,#b7e4c7);border-radius:12px;height:160px;display:flex;align-items:center;justify-content:center;margin-top:20px;border:1px solid var(--border);}
+  .map-box p{font-size:14px;color:var(--green);font-weight:500;text-align:center;}
+  .contact-form{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:32px 28px;}
+  .contact-form h3{font-size:18px;font-weight:600;color:var(--charcoal);margin-bottom:24px;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+  .form-group{margin-bottom:14px;}
+  .form-group label{display:block;font-size:13px;font-weight:500;color:var(--charcoal);margin-bottom:6px;}
+  .form-group input,.form-group textarea,.form-group select{width:100%;background:var(--cream);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--charcoal);outline:none;transition:border .2s;}
+  .form-group input:focus,.form-group textarea:focus{border-color:var(--green-light);}
+  .form-group textarea{resize:vertical;min-height:100px;}
+  .submit-btn{width:100%;background:var(--green);color:var(--white);border:none;font-family:'DM Sans',sans-serif;font-size:14.5px;font-weight:600;padding:13px;border-radius:8px;cursor:pointer;transition:background .2s;}
+  .submit-btn:hover{background:#1b4332;}
+
+  /* FAQ PAGE */
+  .faq-item{background:var(--white);border:1px solid var(--border);border-radius:12px;margin-bottom:12px;overflow:hidden;}
+  .faq-q{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;cursor:pointer;font-size:15px;font-weight:500;color:var(--charcoal);}
+  .faq-q:hover{background:var(--green-pale);}
+  .faq-toggle{font-size:20px;color:var(--green-light);font-weight:300;transition:transform .3s;}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .3s;}
+  .faq-a.open{max-height:200px;padding:0 22px 18px;}
+  .faq-a p{font-size:14px;color:var(--muted);line-height:1.8;}
+  .faq-toggle.open{transform:rotate(45deg);}
+
+  /* FOOTER */
+  footer{background:#1b4332;color:rgba(255,255,255,0.7);text-align:center;padding:28px 32px;font-size:13px;margin-top:40px;}
+  footer strong{color:var(--white);}
+
+  /* UTILITY */
+  .badge{display:inline-block;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.5px;}
+  .badge-green{background:var(--green-pale);color:var(--green);}
+  .badge-earth{background:#f5e6d3;color:var(--earth);}
+
+  @media(max-width:600px){
+    .history-grid,.cause-grid,.contact-grid,.form-row{grid-template-columns:1fr;}
+    .hero h1{font-size:32px;}
+    .section{padding:40px 20px;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">EcoFit<span>Essentials</span></div>
+  <div class="nav-links">
+    <button class="active" onclick="showPage('home',this)">Home</button>
+    <button onclick="showPage('products',this)">Products</button>
+    <button onclick="showPage('charity',this)">Give Back</button>
+    <button onclick="showPage('contact',this)">Contact</button>
+    <button onclick="showPage('faq',this)">FAQ</button>
+  </div>
+</nav>
+
+<!-- PAGE 1: HOME -->
+<div id="home" class="page active">
+  <div class="hero">
+    <div class="hero-badge">🌿 Eco-Friendly Fitness</div>
+    <h1>Move Well.<br><em>Live Green.</em> Feel Good.</h1>
+    <p>Premium sustainable fitness gear for those who care about their health — and the health of our planet.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="showPage('products',document.querySelectorAll('.nav-links button')[1])">Shop Now</button>
+      <button class="btn-outline" onclick="showPage('charity',document.querySelectorAll('.nav-links button')[2])">Our Mission</button>
+    </div>
+  </div>
+  <div class="info-strip">
+    <div class="info-item">📍 <span><strong>Hamilton, ON</strong> — 88 Eco Way, L8P 2K1</span></div>
+    <div class="info-item">📞 <span><strong>(905) 555-0172</strong></span></div>
+    <div class="info-item">✉️ <span><strong>hello@ecofitessentials.ca</strong></span></div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Who We Are</div>
+    <h2>Our Story</h2>
+    <div class="divider"></div>
+    <div class="history-grid">
+      <div class="history-text">
+        <p>EcoFit Essentials was founded in 2022 by a group of Hamilton-based fitness enthusiasts who were frustrated by the amount of plastic waste in the fitness industry. We asked a simple question: <em>why can't our workout gear be as good for the Earth as it is for our bodies?</em></p>
+        <p>Starting with just three products in a small home office, we've grown into a trusted online destination for eco-conscious athletes across Canada. Every item we sell is carefully sourced from suppliers who share our commitment to fair labour, recycled materials, and zero-waste packaging.</p>
+        <p>Our purpose is clear: <strong>to make sustainable fitness accessible, affordable, and inspiring</strong> for the next generation of athletes.</p>
+        <div class="social-bar">
+          <a class="social-icon" title="Instagram (demo)">📸</a>
+          <a class="social-icon" title="TikTok (demo)">🎵</a>
+          <a class="social-icon" title="Twitter/X (demo)">🐦</a>
+          <a class="social-icon" title="YouTube (demo)">▶️</a>
+        </div>
+      </div>
+      <div class="values-list">
+        <div class="value-item"><div class="value-dot"></div><div><strong>Sustainability First</strong><p>Every product uses recycled or natural materials. Packaging is 100% biodegradable.</p></div></div>
+        <div class="value-item"><div class="value-dot"></div><div><strong>Fair & Ethical</strong><p>We only partner with suppliers who pay fair wages and maintain safe working conditions.</p></div></div>
+        <div class="value-item"><div class="value-dot"></div><div><strong>Community Rooted</strong><p>5% of every sale supports local environmental charities and youth fitness programs.</p></div></div>
+        <div class="value-item"><div class="value-dot"></div><div><strong>Transparent Always</strong><p>No greenwashing. We publish our supply chain and environmental impact annually.</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:40px;">
+    <div style="max-width:960px;margin:0 auto;">
+      <div class="section-label" style="text-align:center;margin-bottom:8px;">Why EcoFit</div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700;text-align:center;margin-bottom:32px;">Built on Values You Share</h2>
+      <div class="card-grid">
+        <div class="card"><div class="card-icon">♻️</div><h3>Recycled Materials</h3><p>Activewear made from recycled plastic bottles. Mats from natural rubber. Zero virgin plastic.</p></div>
+        <div class="card"><div class="card-icon">🌱</div><h3>Carbon Conscious</h3><p>We offset 100% of shipping emissions through certified Canadian tree-planting programs.</p></div>
+        <div class="card"><div class="card-icon">💪</div><h3>Performance Gear</h3><p>Eco-friendly doesn't mean compromising quality — our products are built to last for years.</p></div>
+        <div class="card"><div class="card-icon">🤝</div><h3>Give Back Program</h3><p>Every purchase contributes to youth fitness and environmental education initiatives.</p></div>
+      </div>
+    </div>
+  </div>
+  <footer>© 2026 <strong>EcoFit Essentials</strong> — 88 Eco Way, Hamilton, ON L8P 2K1 &nbsp;|&nbsp; hello@ecofitessentials.ca &nbsp;|&nbsp; (905) 555-0172</footer>
+</div>
+
+<!-- PAGE 2: PRODUCTS -->
+<div id="products" class="page">
+  <div style="background:var(--green);padding:40px;text-align:center;color:var(--white);">
+    <div style="font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#95d5b2;margin-bottom:8px;">Our Collection</div>
+    <h1 style="font-family:'Playfair Display',serif;font-size:36px;font-weight:700;margin-bottom:10px;">Sustainable Fitness Gear</h1>
+    <p style="color:rgba(255,255,255,0.82);font-size:16px;">Every product is eco-certified, ethically sourced, and built to perform.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Shop All Items</div>
+    <h2>Products & Pricing</h2>
+    <div class="divider"></div>
+    <div class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));">
+      <div class="product-card">
+        <div class="product-img" style="background:#e8f5e9;">💧</div>
+        <div class="product-body">
+          <span class="tag">Best Seller</span>
+          <h3 style="margin-top:8px;">Stainless Steel Water Bottle</h3>
+          <p>Double-wall insulated, 750ml. Keeps drinks cold 24h, hot 12h. BPA-free, dishwasher safe. Available in 5 colours.</p>
+          <div class="product-footer"><span class="price">$34.99</span><button class="add-btn">Add to Cart</button></div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img" style="background:#f1f8e9;">🧘</div>
+        <div class="product-body">
+          <span class="tag">Eco Pick</span>
+          <h3 style="margin-top:8px;">Natural Rubber Yoga Mat</h3>
+          <p>6mm thick, non-slip surface made from sustainably harvested natural rubber. Includes carry strap. 183 × 61 cm.</p>
+          <div class="product-footer"><span class="price">$64.99</span><button class="add-btn">Add to Cart</button></div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img" style="background:#e0f2f1;">🏋️</div>
+        <div class="product-body">
+          <span class="tag">Bundle</span>
+          <h3 style="margin-top:8px;">Home Workout Kit</h3>
+          <p>5-piece resistance band set (natural latex) + jump rope + foam roller. Everything you need to train at home.</p>
+          <div class="product-footer"><span class="price">$49.99</span><button class="add-btn">Add to Cart</button></div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img" style="background:#fce4ec;">👕</div>
+        <div class="product-body">
+          <span class="tag">Recycled</span>
+          <h3 style="margin-top:8px;">Recycled Activewear Set</h3>
+          <p>Leggings + sports top made from 8 recycled plastic bottles each. Moisture-wicking, 4-way stretch. Sizes XS–XXL.</p>
+          <div class="product-footer"><span class="price">$89.99</span><button class="add-btn">Add to Cart</button></div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img" style="background:#fff8e1;">🎽</div>
+        <div class="product-body">
+          <span class="tag">New</span>
+          <h3 style="margin-top:8px;">Organic Cotton Tee</h3>
+          <p>100% GOTS-certified organic cotton. Relaxed fit, pre-shrunk. Perfect for yoga, walks, or casual wear. 6 colours.</p>
+          <div class="product-footer"><span class="price">$28.99</span><button class="add-btn">Add to Cart</button></div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img" style="background:#ede7f6;">🎒</div>
+        <div class="product-body">
+          <span class="tag">Eco Pick</span>
+          <h3 style="margin-top:8px;">Recycled Gym Bag</h3>
+          <p>Made from 100% recycled PET fabric. Waterproof lining, ventilated shoe pocket, padded laptop sleeve. 28L capacity.</p>
+          <div class="product-footer"><span class="price">$54.99</span><button class="add-btn">Add to Cart</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="agreement-box">
+      <h3>🔒 User Agreement & Online Safety</h3>
+      <p>By shopping at EcoFit Essentials, you agree to the following terms:</p>
+      <ul>
+        <li><strong>Secure Payments:</strong> All transactions are processed via PayPal or Stripe with 256-bit SSL encryption. We never store your credit card information.</li>
+        <li><strong>Privacy:</strong> Your personal data is never sold to third parties. See our full Privacy Policy for details.</li>
+        <li><strong>Returns:</strong> Unused items may be returned within 30 days in original packaging for a full refund.</li>
+        <li><strong>Online Safety:</strong> Always ensure you are on <em>ecofitessentials.ca</em> before entering payment details. We will never ask for passwords by email.</li>
+        <li><strong>Age Requirement:</strong> Users under 18 must have parent or guardian consent to make a purchase.</li>
+      </ul>
+      <p style="margin-top:12px;font-size:13px;">💳 We proudly accept PayPal — a trusted, secure way to shop online without sharing your financial details directly with merchants.</p>
+    </div>
+  </div>
+  <footer>© 2026 <strong>EcoFit Essentials</strong> — 88 Eco Way, Hamilton, ON L8P 2K1 &nbsp;|&nbsp; hello@ecofitessentials.ca</footer>
+</div>
+
+<!-- PAGE 3: CHARITY -->
+<div id="charity" class="page">
+  <div class="section">
+    <div class="charity-hero">
+      <div style="font-size:40px;margin-bottom:16px;">🌍</div>
+      <h2>More Than a Business — A Movement</h2>
+      <p>At EcoFit Essentials, profit is never the whole story. We believe in caring for people, community, and creation.</p>
+    </div>
+
+    <div class="section-label">Our Charity Partner</div>
+    <h2>Supporting EcoKids Canada</h2>
+    <div class="divider"></div>
+    <p class="sub">EcoKids Canada is a national non-profit that teaches children and youth about environmental stewardship through hands-on outdoor programs, school initiatives, and community gardening projects.</p>
+
+    <div class="cause-grid">
+      <div class="cause-card">
+        <div class="icon">🌳</div>
+        <h3>5% of Every Sale Donated</h3>
+        <p>We automatically donate 5% of all revenue to EcoKids Canada. No minimum purchase required — every order makes a direct impact, no matter how small.</p>
+      </div>
+      <div class="cause-card">
+        <div class="icon">🧒</div>
+        <h3>Youth Fitness & Nature Programs</h3>
+        <p>Our donations fund free after-school fitness and nature programs in under-resourced Hamilton communities, reaching over 400 kids each year.</p>
+      </div>
+      <div class="cause-card">
+        <div class="icon">📦</div>
+        <h3>Zero-Waste Packaging Pledge</h3>
+        <p>All orders ship in 100% recycled, compostable packaging. We partnered with GreenWrap to eliminate all plastic from our fulfilment process by 2025.</p>
+      </div>
+      <div class="cause-card">
+        <div class="icon">✝️</div>
+        <h3>Catholic Social Teaching</h3>
+        <p>Inspired by the principles of Care for Creation and the Common Good, we treat every business decision as an act of stewardship — serving both people and the planet God entrusted to us.</p>
+      </div>
+    </div>
+
+    <div class="pledge-bar">
+      <strong>$42,800+</strong>
+      <p>donated to EcoKids Canada since our founding in 2022</p>
+    </div>
+
+    <div style="margin-top:36px;background:var(--white);border:1px solid var(--border);border-radius:14px;padding:28px 32px;">
+      <h3 style="font-size:18px;font-weight:600;color:var(--charcoal);margin-bottom:12px;">How Our Values Guide Us</h3>
+      <p style="font-size:14.5px;color:var(--muted);line-height:1.85;">We are inspired by the words of Pope Francis in <em>Laudato Si'</em>: <em>"The Earth, our home, is beginning to look more and more like an immense pile of filth."</em> We take this call to action seriously. Every product decision, supplier choice, and charitable donation is made with the question: <strong>does this care for people and for the planet?</strong> Business, we believe, is not just about profit — it is a vocation to serve the common good.</p>
+    </div>
+  </div>
+  <footer>© 2026 <strong>EcoFit Essentials</strong> — 88 Eco Way, Hamilton, ON L8P 2K1 &nbsp;|&nbsp; hello@ecofitessentials.ca</footer>
+</div>
+
+<!-- PAGE 4: CONTACT -->
+<div id="contact" class="page">
+  <div style="background:var(--green);padding:40px;text-align:center;color:var(--white);">
+    <div style="font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#95d5b2;margin-bottom:8px;">Reach Out</div>
+    <h1 style="font-family:'Playfair Display',serif;font-size:36px;font-weight:700;margin-bottom:10px;">Contact Us</h1>
+    <p style="color:rgba(255,255,255,0.82);font-size:16px;">We'd love to hear from you. Questions, feedback, or just saying hi!</p>
+  </div>
+
+  <div class="section">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Get in Touch</h3>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">✉️</div>
+          <div><h4>Email</h4><p>hello@ecofitessentials.ca<br>support@ecofitessentials.ca</p></div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📞</div>
+          <div><h4>Phone</h4><p>(905) 555-0172<br>Mon–Fri, 9am–5pm EST</p></div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📍</div>
+          <div><h4>Address</h4><p>88 Eco Way<br>Hamilton, ON L8P 2K1<br>Canada</p></div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">🕐</div>
+          <div><h4>Business Hours</h4><p>Monday – Friday: 9am – 5pm<br>Saturday: 10am – 3pm</p></div>
+        </div>
+        <div class="map-box">
+          <p>📍 88 Eco Way, Hamilton, ON<br><span style="font-size:12px;color:var(--green);opacity:0.75;">(Embedded map would appear here)</span></p>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <h3>Send Us a Message</h3>
+        <div class="form-row">
+          <div class="form-group"><label>First Name</label><input type="text" placeholder="e.g. Alex"></div>
+          <div class="form-group"><label>Last Name</label><input type="text" placeholder="e.g. Smith"></div>
+        </div>
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="you@email.com"></div>
+        <div class="form-group"><label>Subject</label>
+          <select>
+            <option>General Inquiry</option>
+            <option>Order Support</option>
+            <option>Product Question</option>
+            <option>Partnership / Media</option>
+            <option>Feedback</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Message</label><textarea placeholder="Write your message here..."></textarea></div>
+        <button class="submit-btn" onclick="this.textContent='✓ Message Sent!';this.style.background='#1b4332'">Send Message</button>
+      </div>
+    </div>
+  </div>
+  <footer>© 2026 <strong>EcoFit Essentials</strong> — 88 Eco Way, Hamilton, ON L8P 2K1 &nbsp;|&nbsp; hello@ecofitessentials.ca</footer>
+</div>
+
+<!-- PAGE 5: FAQ -->
+<div id="faq" class="page">
+  <div style="background:var(--green);padding:40px;text-align:center;color:var(--white);">
+    <div style="font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#95d5b2;margin-bottom:8px;">Help Centre</div>
+    <h1 style="font-family:'Playfair Display',serif;font-size:36px;font-weight:700;margin-bottom:10px;">Frequently Asked Questions</h1>
+    <p style="color:rgba(255,255,255,0.82);font-size:16px;">Everything you need to know about our products, orders, and mission.</p>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Shopping & Orders</div>
+    <h2>Common Questions</h2>
+    <div class="divider"></div>
+
+    <div id="faq-list"></div>
+
+    <div style="background:var(--white);border:1px solid var(--border);border-radius:14px;padding:32px;text-align:center;margin-top:40px;">
+      <div style="font-size:36px;margin-bottom:12px;">🌿</div>
+      <h3 style="font-size:18px;font-weight:600;color:var(--charcoal);margin-bottom:8px;">Still have questions?</h3>
+      <p style="font-size:14px;color:var(--muted);margin-bottom:20px;">Our team is happy to help. Reach out any time and we'll get back to you within one business day.</p>
+      <button class="btn-primary" style="background:var(--green);color:var(--white);border:none;padding:12px 28px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;" onclick="showPage('contact',document.querySelectorAll('.nav-links button')[3])">Contact Us</button>
+    </div>
+  </div>
+  <footer>© 2026 <strong>EcoFit Essentials</strong> — 88 Eco Way, Hamilton, ON L8P 2K1 &nbsp;|&nbsp; hello@ecofitessentials.ca</footer>
+</div>
+
+<script>
+const faqs = [
+  {q:"Are your products really eco-friendly?",a:"Yes — we independently verify every supplier. Our mats use sustainably harvested natural rubber, activewear is made from certified recycled fabrics, and all packaging is 100% compostable. We publish an annual sustainability report on our website."},
+  {q:"How do I place an order?",a:"Simply browse our Products page, click 'Add to Cart', and proceed to checkout. We accept PayPal, Visa, Mastercard, and Interac e-Transfer. All payments are encrypted with 256-bit SSL security."},
+  {q:"What is your return policy?",a:"We accept returns within 30 days of delivery for unused items in original packaging. To start a return, email support@ecofitessentials.ca with your order number. Refunds are processed within 5–7 business days."},
+  {q:"Do you ship outside of Canada?",a:"Currently we ship within Canada only (free shipping on orders over $75). We are working on expanding to the US and UK in 2026 — sign up for our newsletter to be notified!"},
+  {q:"How does your charity donation work?",a:"Automatically — 5% of every order total is sent to EcoKids Canada at the end of each month. You don't need to do anything extra. Your order confirmation email will show the donation amount included in your purchase."},
+  {q:"Are your products safe for children and teens?",a:"Yes. All materials are non-toxic and free from BPA, phthalates, and heavy metals. Our resistance bands and mats are suitable for ages 13 and up with adult supervision for younger users."},
+  {q:"How does EcoFit Essentials reflect Catholic values?",a:"We are guided by principles of stewardship, the Common Good, and Care for Creation — core tenets of Catholic Social Teaching. We treat fair wages, ethical sourcing, and environmental responsibility not as marketing choices, but as moral obligations."},
+  {q:"Can I track my order?",a:"Yes! Once your order ships, you'll receive a tracking number via email. Orders typically ship within 2 business days and arrive within 5–7 business days across Canada."},
+];
+
+const list = document.getElementById('faq-list');
+faqs.forEach((f,i) => {
+  const div = document.createElement('div');
+  div.className = 'faq-item';
+  div.innerHTML = `<div class="faq-q" onclick="toggleFaq(${i})"><span>${f.q}</span><span class="faq-toggle" id="ft${i}">+</span></div><div class="faq-a" id="fa${i}"><p>${f.a}</p></div>`;
+  list.appendChild(div);
+});
+
+function toggleFaq(i){
+  const a = document.getElementById('fa'+i);
+  const t = document.getElementById('ft'+i);
+  const open = a.classList.contains('open');
+  document.querySelectorAll('.faq-a').forEach(x=>x.classList.remove('open'));
+  document.querySelectorAll('.faq-toggle').forEach(x=>{x.classList.remove('open');x.textContent='+';});
+  if(!open){a.classList.add('open');t.classList.add('open');t.textContent='+';}
+}
+
+function showPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-links button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(btn) btn.classList.add('active');
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
